@@ -142,6 +142,12 @@ O projeto adota um **pipeline único com dois ambientes isolados**, mantendo as 
 
 ## Execução Local
 
+Os diretórios padrão `data/raw/` e `data/processed/` são definidos em [`src/config/paths.py`](src/config/paths.py) a partir da raiz do projeto. Depois de mover o repositório inteiro, abra um terminal na nova raiz e siga os comandos abaixo.
+
+Para diagnóstico manual do recorte público, `DBT_RAW_DIR` e `DBT_PROCESSED_DIR` aceitam caminhos absolutos para uma execução isolada. O fluxo institucional usa os diretórios padrão. A aplicação lê o DuckDB selecionado por `ALPARGATAS_DUCKDB`.
+
+Ao empacotar a demonstração sintética depois de alterar o código do pipeline, gere uma base nova pela seção abaixo. O empacotador compara o código atual com o manifesto da base.
+
 ### Gerar a base pública
 
 Use **Git Bash** no Windows e **`uv` com Python 3.12** para executar a demonstração sintética.
